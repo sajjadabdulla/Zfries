@@ -49,7 +49,7 @@ const Carousel = () => {
   }, [currentIndex, showPopcorn]);
 
   return (
-    <div className="relative w-1/1 overflow-hidden flex justify-center items-center">
+    <div className="absolute w-1/1 left-1/2 -translate-1/2 z-10 overflow-hidden flex justify-center items-center">
       {/* Conditionally render the popcorn burst animation */}
       {showPopcorn && <PopcornBurst />}
 
@@ -68,12 +68,12 @@ const Carousel = () => {
               <Image
                 src={src}
                 alt={`Popcorn flavor ${index + 1}`}
-                width={isCenter ? 300 : 200}
-                height={isCenter ? 400 : 300}
+                width={isCenter ? 400 : 300}
+                height={isCenter ? 500 : 400}
                 className="transition-all duration-700 h-30 w-25 sm:h-30 md:h-70 md:w-55 ease-in-out"
                 style={{
-                  opacity: isCenter ? 1 : 0.5,
-                  transform: isCenter ? 'scale(1.2)' : 'scale(1)',
+                  opacity: isCenter ? 1 : 0,
+                  transform: isCenter ? 'scale(1.5)' : 'scale(1)',
                 }}
               />
             </div>

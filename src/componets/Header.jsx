@@ -8,13 +8,13 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="fixed w-full bg-white shadow-md z-50">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <nav className="w-full z-50 fixed top-0">
+      <div className="w-full mx-auto py-4 px-10 flex justify-between items-center">
         {/* Logo */}
-        <h1 className="text-2xl font-bold text-indigo-600">MyPortfolio</h1>
+        <h1 className="text-[3.4375rem] font-bold inspiration-regular">Z Fries</h1>
 
         {/* Desktop Nav Links */}
-        <ul className="hidden md:flex space-x-8 text-gray-700 font-medium">
+        <ul className="hidden md:flex space-x-8 px-8 font-medium">
           <li>
             <Link href="#about" scroll={false} className="hover:text-indigo-600">
               About
@@ -33,7 +33,7 @@ export default function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden text-gray-700"
+          className="md:hidden"
           onClick={() => setIsOpen(!isOpen)}
         >
           {isOpen ? <X size={28} /> : <Menu size={28} />}
@@ -43,7 +43,7 @@ export default function Navbar() {
       {/* Mobile Nav Links */}
       {isOpen && (
         <div className="md:hidden bg-white shadow-md">
-          <ul className="flex flex-col space-y-4 px-6 py-4 text-gray-700 font-medium">
+          <ul className="flex flex-col text-[18px] space-y-4 px-6 py-4 font-medium">
             <li>
               <Link
                 href="#about"
