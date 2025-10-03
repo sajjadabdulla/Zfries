@@ -12,7 +12,9 @@ const originalImages = [
 
 const images = [...originalImages, ...originalImages, ...originalImages];
 
-const Carousel = () => {
+const Carousel = ({
+  className = ""
+}) => {
   const [currentIndex, setCurrentIndex] = useState(originalImages.length);
   const [isTransitioning, setIsTransitioning] = useState(true);
   const [showPopcorn, setShowPopcorn] = useState(false); // New state for the animation
@@ -49,7 +51,7 @@ const Carousel = () => {
   }, [currentIndex, showPopcorn]);
 
   return (
-    <div className="absolute w-1/1 left-1/2 -translate-1/2 z-10 overflow-hidden flex justify-center items-center">
+    <div className={`overflow-hidden flex justify-center items-center ${className}`}>
       {/* Conditionally render the popcorn burst animation */}
       {showPopcorn && <PopcornBurst />}
 
